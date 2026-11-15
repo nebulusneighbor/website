@@ -1,17 +1,5 @@
 // Progressive enhancement: everything is readable without JavaScript.
 (() => {
-  const root = document.documentElement;
-
-  // Theme toggle (remembers choice; otherwise follows the OS setting)
-  const toggle = document.querySelector('.theme-toggle');
-  toggle?.addEventListener('click', () => {
-    const dark = root.dataset.theme
-      ? root.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  });
-
   // Mobile navigation
   const navBtn = document.querySelector('.nav-toggle');
   const nav = document.getElementById('site-nav');

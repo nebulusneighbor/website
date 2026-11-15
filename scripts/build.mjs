@@ -53,8 +53,6 @@ const ui = {
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
   arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
   code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
   copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
@@ -262,7 +260,6 @@ ${head}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Oxygen:wght@400;700&display=swap">
 <link rel="stylesheet" href="${u('/assets/css/site.css')}?v=${cssV}">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${analytics}
 </head>
@@ -274,7 +271,6 @@ ${analytics}
     <button class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">${icon('menu')}</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>${NAV.map(([label, href]) => `<li><a href="${u(href)}"${current(href)}>${label}</a></li>`).join('')}</ul>
-      <button class="icon-btn theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">${icon('moon')}${icon('sun')}</button>
     </nav>
   </div>
 </header>
@@ -856,7 +852,7 @@ await sharp(Buffer.from(faviconSvg)).resize(180, 180).png().toFile(path.join(OUT
 await sharp(Buffer.from(faviconSvg)).resize(512, 512).png().toFile(path.join(OUT, 'icon-512.png'));
 await writeFile(path.join(OUT, 'site.webmanifest'), JSON.stringify({
   name: site.honorific, short_name: site.name, start_url: u('/'), display: 'browser',
-  background_color: '#ffffff', theme_color: '#681a1a',
+  background_color: '#151414', theme_color: '#681a1a',
   icons: [{ src: u('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' }, { src: u('/icon-512.png'), sizes: '512x512', type: 'image/png' }],
 }, null, 2));
 
