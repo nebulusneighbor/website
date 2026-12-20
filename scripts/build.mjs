@@ -481,7 +481,6 @@ const addPage = (p, html, { priority = '0.7', changefreq = 'monthly' } = {}) => 
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-text">
-      <p class="eyebrow">${esc(site.credentialLine)}</p>
       <h1>${esc(site.name)}</h1>
       <p class="hero-tagline">${esc(site.tagline)}</p>
       <p class="hero-intro">${esc(site.intro)}</p>
