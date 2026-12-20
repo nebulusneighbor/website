@@ -67,4 +67,9 @@ export default {
     { name: 'University of Colorado Boulder', url: 'https://www.colorado.edu' },
     { name: 'National University of Singapore', url: 'https://www.nus.edu.sg' },
   ],
+
+  // Organizations you founded (schema.org worksFor + founder). Keep in step with soljamm.com/about.
+  founded: [
+    { name: 'SolJAMM', legalName: 'SolJAMM LLC', url: 'https://soljamm.com', role: 'Founder', since: '2015' },
+  ],
 };

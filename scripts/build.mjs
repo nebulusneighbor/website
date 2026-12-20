@@ -198,7 +198,14 @@ const personLd = {
   jobTitle: 'Researcher in Music, Computing, and Neuroscience',
   description: site.description,
   affiliation: site.affiliations.map((a) => ({ '@type': 'CollegeOrUniversity', name: a.name, url: a.url })),
-  worksFor: site.affiliations.map((a) => ({ '@type': 'CollegeOrUniversity', name: a.name, url: a.url })),
+  worksFor: [
+    ...site.affiliations.map((a) => ({ '@type': 'CollegeOrUniversity', name: a.name, url: a.url })),
+    ...(site.founded || []).map((o) => ({
+      '@type': 'Organization', '@id': o.url.replace(/\/$/, '') + '/#organization',
+      name: o.name, legalName: o.legalName, url: o.url,
+      foundingDate: o.since, founder: { '@id': abs('/#person') },
+    })),
+  ],
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'University of Colorado Boulder' },
     { '@type': 'CollegeOrUniversity', name: 'Iowa State University' },
