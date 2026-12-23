@@ -63,6 +63,9 @@ export default {
     { id: 'scholar', label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=CBqY5KQAAAAJ' },
   ],
 
+  // Identity pages for structured data only (no icon shown).
+  sameAsExtra: ['https://www.wikidata.org/wiki/Q142880795'],
+
   affiliations: [
     { name: 'University of Colorado Boulder', url: 'https://www.colorado.edu' },
     { name: 'National University of Singapore', url: 'https://www.nus.edu.sg' },

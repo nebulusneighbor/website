@@ -212,7 +212,7 @@ const personLd = {
     { '@type': 'CollegeOrUniversity', name: 'Southern Illinois University' },
   ],
   knowsAbout: site.interests,
-  sameAs: site.social.map((s) => s.url),
+  sameAs: [...site.social.map((s) => s.url), ...site.sameAsExtra],
 };
 
 function breadcrumbLd(trail) {
